@@ -53,5 +53,8 @@ python3 -m unittest discover -s tests
 - `run` shortens logs by rules. Errors come first, but if something looks missing, open the full log.
 - `run` prints nothing until the command ends.
 - `.vts/` holds full logs, which can contain private paths. It is in `.gitignore`; keep it there.
+## Author
 
+**Abdullah Al Jubair**
+GitHub: [@asikabdullah](https://github.com/asikabdullah)
 MIT License.
