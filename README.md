@@ -5,8 +5,53 @@ re-read source files, and that history is read again on later turns. `vts.py` is
 command-line tool, and a Claude skill, that keeps this material on disk and puts only the
 useful part in the chat.
 
-It needs Python 3.9+ (no packages), plus ffmpeg and ffprobe for `probe` and `sheet`.
-It makes no network calls and needs no API key.
+It uses only the Python standard library. It makes no network calls and needs no API key.
+
+## Installation
+
+You need Python 3.9 or newer. `probe` and `sheet` also need ffmpeg:
+
+| System | Install ffmpeg |
+|---|---|
+| Windows | `winget install Gyan.FFmpeg` |
+| macOS | `brew install ffmpeg` |
+| Ubuntu / Debian | `sudo apt install ffmpeg` |
+
+### Option 1: Claude Code skill
+
+macOS or Linux:
+
+```bash
+git clone https://github.com/asikabdullah/video-token-saver ~/.claude/skills/video-token-saver
+```
+
+Windows PowerShell:
+
+```powershell
+git clone https://github.com/asikabdullah/video-token-saver "$HOME\.claude\skills\video-token-saver"
+```
+
+Restart Claude Code, then ask: *"Use the video-token-saver skill to make this video."*
+
+### Option 2: Claude app skill
+
+1. On this page choose **Code > Download ZIP** and extract it.
+2. Put `SKILL.md`, `vts.py` and `LICENSE` in a folder called `video-token-saver`, and zip that folder.
+3. Upload the zip as a skill in Claude's settings.
+4. Start a new chat and name the skill in your message.
+
+### Option 3: Command line only
+
+```bash
+git clone https://github.com/asikabdullah/video-token-saver
+cd video-token-saver
+python3 vts.py --help
+```
+
+On Windows, type `python` instead of `python3`.
+
+Used alone, the tool does not change what an AI assistant reads. Tokens are saved when the
+assistant runs these commands, or when you paste their short output instead of the full one.
 
 ## Commands
 
@@ -37,10 +82,6 @@ python3 vts.py stats                         # estimated savings
 - "Before" assumes the raw output, the whole file (each time) or every full-size frame went into the chat.
 - They cover tool output only. System prompts, your messages, the assistant's writing and
   thinking are not reduced, so the whole-chat saving is smaller. It has not been measured.
-
-## Use it as a Claude skill
-
-Zip this folder as `video-token-saver.skill`, with `SKILL.md` inside, and add it to your skills.
 
 ## Tests
 
